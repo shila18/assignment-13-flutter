@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import '../widgets/course_card.dart';
+
+class HomeScreen extends StatelessWidget {
+  final List<Map<String, dynamic>> courses = [
+    {
+      'title': 'Full Stack Web Development with JavaScript (MERN)',
+      'subtitle': 'Faulting only →\nFill Stack Web Development with Python, Django & React',
+      'category': 'WEB DEVELOPMENT',
+      'color': Colors.blue[800],
+    },
+    {
+      'title': 'Full Stack Web Development with ASP.Net Core',
+      'subtitle': 'STR5.1 | AR 0x RGB str8b | O 0xo RGB str8b',
+      'category': 'WEB DEVELOPMENT ASP.NET CORE',
+      'color': Colors.green[800],
+    },
+    {
+      'title': 'SQA Manual & Automated Testing',
+      'subtitle': 'Manual & Automated Testing Course',
+      'category': 'TESTING',
+      'color': Colors.orange[800],
+    },
+    {
+      'title': 'Full Stack with Python, Django & React',
+      'subtitle': 'Complete Python Full Stack Development',
+      'category': 'WEB DEVELOPMENT',
+      'color': Colors.purple[800],
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey[100],
+      appBar: AppBar(
+        title: Text(
+          'FULL STACK',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          ),
+        ),
+        centerTitle: true,
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Web Development',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+            SizedBox(height: 5),
+            Text(
+              'JavaScript (MERN)',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.blue[700],
+              ),
+            ),
+            SizedBox(height: 10),
+            Divider(thickness: 2),
+            SizedBox(height: 20),
+            
+            GridView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 15,
+                mainAxisSpacing: 15,
+                childAspectRatio: 0.75,
+              ),
+              itemCount: courses.length,
+              itemBuilder: (context, index) {
+                return CourseCard(
+                  title: courses[index]['title'],
+                  subtitle: courses[index]['subtitle'],
+                  category: courses[index]['category'],
+                  color: courses[index]['color'],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
